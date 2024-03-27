@@ -3,6 +3,6 @@
 //
 
 #include "StudentDiscount.h"
-double StudentDiscount::applyDiscount(double price) const {
+double StudentDiscount::applyDiscount(double price) const{
 
 }

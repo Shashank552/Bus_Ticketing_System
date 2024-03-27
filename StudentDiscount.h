@@ -8,9 +8,7 @@
 
 class StudentDiscount {
 public:
-    double applyDiscount(double price) const ;
-
-
+    double applyDiscount(double price) const;
 };
 
 
