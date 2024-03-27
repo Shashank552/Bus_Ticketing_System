@@ -6,4 +6,6 @@ set(CMAKE_CXX_STANDARD 17)
 add_executable(BusTicketingSystem main.cpp
         Trip.cpp
         Trip.h
-        Booking.cpp)
+        Booking.cpp
+        StudentDiscount.cpp
+        StudentDiscount.h)
