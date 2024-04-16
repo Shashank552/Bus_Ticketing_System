@@ -3,7 +3,7 @@
 //
 
 #include "Booking.h"
-Booking::Booking(const Trip& trip, const Discount* discount)
+Booking::Booking(const Trip& trip, const Company* discount)
         : trip_(trip), discount_(discount), price_(trip.getDistance() * 0.005) {}
 
 double Booking::getPrice() const {
