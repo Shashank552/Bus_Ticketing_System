@@ -6,6 +6,7 @@
 #define BUS_TICKETING_SYSTEM_BOOKING_H
 
 #include "Trip.h"
+#include "Discount.h"
 class Booking {
 public:
     Booking(const Trip& trip, const Discount* discount = nullptr);
@@ -16,7 +17,7 @@ public:
 private:
     const Trip& trip_;
     const Discount* discount_;
-    double price_
+    double price_;
 
 };
 
