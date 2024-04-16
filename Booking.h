@@ -7,7 +7,6 @@
 
 #include <string>
 #include "trip.h"
-
 class Booking {
 public:
     Booking(const std::string& name, const std::string& id, const Trip& trip);

@@ -10,7 +10,6 @@ Booking::Booking(const std::string& name, const std::string& id, const Trip& tri
 std::string Booking::getName() const {
     return name_;
 }
-
 std::string Booking::getID() const {
     return id_;
 }
