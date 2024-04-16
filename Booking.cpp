@@ -11,6 +11,5 @@ double Booking::getPrice() const {
 }
 
 double Booking::getDiscountPrice() const {
-    return discount_ ? discount_->applyDiscount(price_) : price_;
-
+    return discount_ ? discount_->applyDiscount(price_):price_;
 }

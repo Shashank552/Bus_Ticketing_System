@@ -4,13 +4,10 @@
 
 #ifndef BUSTICKETINGSYSTEM_TRIP_H
 #define BUSTICKETINGSYSTEM_TRIP_H
-
-#include <string>
-
-class Trip
-{
+#include <iostream>
+class Trip {
 public:
-    Trip(std::string source, std::string destination, int distance, std::string driver, std::string busModel, int maxTravelers);
+    Trip(const std::string& source, const std::string& destination, int distance, const std::string& driver, const std::string& busModel, int maxTravelers);
 
     std::string getSource() const;
     std::string getDestination() const;
@@ -18,6 +15,20 @@ public:
     std::string getDriver() const;
     std::string getBusModel() const;
     int getMaxTravelers() const;
+    int getCurrentTravelers() const;
+    double getPrice() const;
+
+    void setSource(const std::string& source);
+    void setDestination(const std::string& destination);
+    void setDistance(int distance);
+    void setDriver(const std::string& driver);
+    void setBusModel(const std::string& busModel);
+    void setMaxTravelers(int maxTravelers);
+    void setCurrentTravelers(int currentTravelers);
+    void setPrice(double price);
+
+    bool addTraveler();
+    bool removeTraveler();
 
 private:
     std::string source_;
@@ -26,8 +37,8 @@ private:
     std::string driver_;
     std::string busModel_;
     int maxTravelers_;
-
+    int currentTravelers_;
+    double price_;
 };
-
 
 #endif //BUSTICKETINGSYSTEM_TRIP_H
