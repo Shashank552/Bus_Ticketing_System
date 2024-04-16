@@ -28,6 +28,10 @@ const Trip* Company::findTrip(const std::string& id) const {
     return nullptr;
 }
 
+const std::vector<Booking>& Company::getBookings() const {
+    return bookings_;
+}
+
 void Company::bookTicket(const std::string& id, const std::string& name, const std::string& idType) {
     const Trip* trip = findTrip(id);
     if (trip == nullptr) {

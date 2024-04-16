@@ -14,6 +14,8 @@ public:
     void addTrip(const Trip& trip);
     void removeTrip(const std::string& id);
     const Trip* findTrip(const std::string& id) const;
+    const std::vector<Booking>& getBookings() const;
+
 
     void bookTicket(const std::string& id, const std::string& name, const std::string& idType);
     void cancelTicket(const std::string& id);
@@ -21,6 +23,8 @@ public:
     void applyDiscount(const std::string& id, double discount);
 
     void printTrips() const;
+
+
 
 private:
     std::vector<Trip> trips_;

@@ -26,11 +26,15 @@ public:
     void setMaxTravelers(int maxTravelers);
     void setCurrentTravelers(int currentTravelers);
     void setPrice(double price);
+    void setID(const std::string& id);
+    std::string getID() const;
+
 
     bool addTraveler();
     bool removeTraveler();
 
 private:
+    std::string id_;
     std::string source_;
     std::string destination_;
     int distance_;
@@ -39,6 +43,8 @@ private:
     int maxTravelers_;
     int currentTravelers_;
     double price_;
+
+    int getID(const std::string &id);
 };
 
 #endif //BUSTICKETINGSYSTEM_TRIP_H

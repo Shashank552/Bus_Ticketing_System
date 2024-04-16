@@ -3,6 +3,7 @@
 #include <string>
 #include <sstream>
 #include "company.h"
+#include "booking.h"
 
 int main(int argc, char* argv[]) {
     if (argc != 3) {

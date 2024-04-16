@@ -16,10 +16,13 @@ public:
     const Trip& getTrip() const;
     double getPrice() const;
 
+
+
     void setName(const std::string& name);
     void setID(const std::string& id);
     void setTrip(const Trip& trip);
     void setPrice(double price);
+
 
     void applyDiscount(double discount);
 
