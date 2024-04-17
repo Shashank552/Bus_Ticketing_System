@@ -1,0 +1,5 @@
+NAME: Jane
+ID: Doe
+TRIP_ID: 12345
+PRICE: $0
+-------------------------
