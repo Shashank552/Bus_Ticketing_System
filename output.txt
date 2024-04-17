@@ -1,5 +1,5 @@
-NAME: Vinay
-ID: Mulamatam
-TRIP_ID: 12345
+NAME: VinayMulamatam
+ID: student
+TRIP_ID: 89651
 PRICE: $0
 -------------------------
