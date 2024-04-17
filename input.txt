@@ -1,6 +1,6 @@
 ADD_TRIP T001 New_York Los_Angeles 3000 John DoeBus ABC 40
 ADD_TRIP T002 Los_Angeles San_Francisco 2000 Jane SmithBus XYZ 30
-BOOK_TICKET T001 Alice Smith Passport
+BOOK_TICKET T001 Alica Smith Passport
 BOOK_TICKET T001 Bob Johnson ID
 BOOK_TICKET T002 Charlie Brown Passport
 APPLY_DISCOUNT T001 0.1
