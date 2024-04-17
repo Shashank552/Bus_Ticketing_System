@@ -7,5 +7,6 @@ add_executable(BusTicketingSystem main.cpp
         Trip.cpp
         Trip.h
         Booking.cpp
-        Company.cpp
-)
+        Booking.h
+        Company.h
+        Company.cpp)

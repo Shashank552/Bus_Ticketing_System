@@ -4,7 +4,7 @@
 #include "trip.h"
 
 Trip::Trip(const std::string& source, const std::string& destination, int distance, const std::string& driver, const std::string& busModel, int maxTravelers)
-        : source_(source), destination_(destination), distance_(distance), driver_(driver), busModel_(busModel), maxTravelers_(maxTravelers), currentTravelers_(0), price_(0.0) {}
+        : id_(""), source_(source), destination_(destination), distance_(distance), driver_(driver), busModel_(busModel), maxTravelers_(maxTravelers), currentTravelers_(0), price_(0.0) {}
 
 std::string Trip::getSource() const {
     return source_;
@@ -68,6 +68,14 @@ void Trip::setCurrentTravelers(int currentTravelers) {
 
 void Trip::setPrice(double price) {
     price_ = price;
+}
+
+void Trip::setID(const std::string& id) {
+    id_ = id;
+}
+
+std::string Trip::getID() const {
+    return id_;
 }
 
 bool Trip::addTraveler() {
