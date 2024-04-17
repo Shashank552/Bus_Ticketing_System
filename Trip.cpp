@@ -14,8 +14,8 @@
  * @param busModel The model of the bus for the trip.
  * @param maxTravelers The maximum number of travelers allowed for the trip.
  */
-Trip::Trip(const std::string& source, const std::string& destination, int distance,
-           const std::string& driver, const std::string& busModel, int maxTravelers)
+Trip::Trip(const std::string & source, const std::string& destination, int distance,
+           const std::string & driver, const std::string& busModel, int maxTravelers)
         : id_(""), source_(source), destination_(destination), distance_(distance),
           driver_(driver), busModel_(busModel), maxTravelers_(maxTravelers),
           currentTravelers_(0), price_(0.0) {}
