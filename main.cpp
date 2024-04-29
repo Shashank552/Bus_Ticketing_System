@@ -74,7 +74,7 @@ int main(int argc, char* argv[]) {
             // Book a ticket for a trip
             std::string id, name, idType;
             iss >> id >> name >> idType;
-
+//y
             company.bookTicket(id, name, idType);
         } else if (command == "CANCEL_TICKET") {
             // Cancel a ticket for a trip
