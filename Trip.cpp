@@ -92,41 +92,41 @@ double Trip::calculatePrice() const {
  * @brief Setter for the source of the trip.
  * @param source The source of the trip.
  */
-/*void Trip::setSource(const std::string& source) {
+void Trip::setSource(const std::string& source) {
     source_ = source;
-}*/
+}
 
 /**
  * @brief Setter for the destination of the trip.
  * @param destination The destination of the trip.
  */
-/*void Trip::setDestination(const std::string& destination) {
+void Trip::setDestination(const std::string& destination) {
     destination_ = destination;
-}*/
+}
 
 /**
  * @brief Setter for the distance of the trip.
  * @param distance The distance of the trip.
  */
-/*void Trip::setDistance(int distance) {
+void Trip::setDistance(int distance) {
     distance_ = distance;
-}*/
+}
 
 /**
  * @brief Setter for the driver of the trip.
  * @param driver The driver of the trip.
  */
-/*void Trip::setDriver(const std::string& driver) {
+void Trip::setDriver(const std::string& driver) {
     driver_ = driver;
-}*/
+}
 
 /**
  * @brief Setter for the bus model of the trip.
  * @param busModel The bus model of the trip.
  */
-/*void Trip::setBusModel(const std::string& busModel) {
+void Trip::setBusModel(const std::string& busModel) {
     busModel_ = busModel;
-}*/
+}
 
 /**
  * @brief Setter for the maximum number of travelers allowed for the trip.
@@ -183,11 +183,10 @@ bool Trip::addTraveler() {
  * @brief Removes a traveler from the trip.
  * @return True if the traveler was removed successfully, false otherwise.
  */
-bool Trip::removeTraveler() {
+void Trip::removeTraveler() {
     if (currentTravelers_ > 0) {
         currentTravelers_--;
-        return true;
+
     }
-    return false;
 }
 

@@ -18,9 +18,6 @@ Booking::Booking(const std::string& name, const std::string& id, const Trip& tri
  * @brief Getter for the name of the booking.
  * @return The name of the booking.
  */
-std::string Booking::getName() const {
-    return name_;
-}
 
 /**
  * @brief Getter for the ID of the booking.
@@ -44,6 +41,10 @@ const Trip& Booking::getTrip() const {
  */
 double Booking::getPrice() const {
     return price_;
+}
+
+std::string Booking::getName() const {
+    return name_;
 }
 
 /**

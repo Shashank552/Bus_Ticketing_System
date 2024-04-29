@@ -7,6 +7,8 @@
 
 #include <iostream>
 
+Company::Company(std::ofstream& outFile) : outFile_(outFile) {}
+
 /**
  * @brief Adds a new trip to the company's list of trips.
  * @param trip The trip to be added.
@@ -59,7 +61,7 @@ const std::vector<Booking>& Company::getBookings() const {
 void Company::bookTicket(const std::string& id, const std::string& name, const std::string& idType) {
     Trip *trip = const_cast<Trip *>(findTrip(id));
     if (trip == nullptr) {
-        std::cout << "Trip not found." << std::endl;
+        outFile_ << "Trip id with "<< id << " not found." << std::endl;
         return;
     }
 
@@ -80,28 +82,45 @@ void Company::bookTicket(const std::string& id, const std::string& name, const s
     booking.setPrice(price);
 
     while (!trip->addTraveler()) {
-        std::cout << "Trip is full. Please choose another trip." << std::endl;
+        outFile_ << "Trip_ID " << id << " is full. Please choose another trip." << std::endl;
         return;
     }
 
     bookings_.push_back(booking);
 
-    std::cout << "Booking successful. Total price: $" << price << std::endl;
+    outFile_ << "Booking successful." << std::endl;
+    outFile_ << "NAME: " << booking.getName() << std::endl;
+    outFile_ << "ID: " << booking.getID() << std::endl;
+    outFile_ << "TRIP_ID: " << booking.getTrip().getID() << std::endl;
+    outFile_ << "PRICE: $" << price << std::endl;
+    outFile_ << "-------------------------" << std::endl;
 }
 
 /**
  * @brief Cancels a ticket for a trip.
  * @param id The ID of the booking to cancel.
  */
-/*void Company::cancelTicket(const std::string& id) {
+void Company::cancelTicket(const std::string& name) {
     for (auto it = bookings_.begin(); it != bookings_.end(); ++it) {
-        if (it->getID() == id) {
+        if (it->getName() == name) {
+            const std::string& tripId = it->getTrip().getID();
+            for (auto tripIt = trips_.begin(); tripIt != trips_.end(); ++tripIt) {
+                if (tripIt->getID() == tripId) {
+                    tripIt->removeTraveler();
+                    break;
+                }
+            }
             bookings_.erase(it);
+            outFile_ << "Ticket canceled successfully. " << name << " with Trip_ID: " << tripId << std::endl;
+            outFile_ << "-------------------------" << std::endl;
+
             return;
         }
     }
-}*/
+    outFile_ << "Booking not found." << std::endl;
+    outFile_ << "-------------------------" << std::endl;
 
+}
 
 /**
  * @brief Applies a discount to the price of a booked trip.
@@ -122,15 +141,15 @@ void Company::applyDiscount(const std::string& id, double discount) {
  */
 void Company::printTrips() const {
     for (const auto& trip : trips_) {
-        std::cout << "ID: " << trip.getID() << std::endl;
-        std::cout << "Source: " << trip.getSource() << std::endl;
-        std::cout << "Destination: " << trip.getDestination() << std::endl;
-        std::cout << "Distance: " << trip.getDistance() << " miles" << std::endl;
-        std::cout << "Driver: " << trip.getDriver() << std::endl;
-        std::cout << "Bus Model: " << trip.getBusModel() << std::endl;
-        std::cout << "Max Travelers: " << trip.getMaxTravelers() << std::endl;
-        std::cout << "Current Travelers: " << trip.getCurrentTravelers() << std::endl;
-        std::cout << "Price: $" << trip.getPrice() << std::endl;
-        std::cout << "-------------------------" << std::endl;
+        outFile_ << "ID: " << trip.getID() << std::endl;
+        outFile_ << "Source: " << trip.getSource() << std::endl;
+        outFile_ << "Destination: " << trip.getDestination() << std::endl;
+        outFile_ << "Distance: " << trip.getDistance() << " miles" << std::endl;
+        outFile_ << "Driver: " << trip.getDriver() << std::endl;
+        outFile_ << "Bus Model: " << trip.getBusModel() << std::endl;
+        outFile_ << "Max Travelers: " << trip.getMaxTravelers() << std::endl;
+        outFile_ << "Current Travelers: " << trip.getCurrentTravelers() << std::endl;
+        outFile_ << "Price: $" << trip.calculatePrice() << std::endl;
+        outFile_ << "-------------------------" << std::endl;
     }
 }
