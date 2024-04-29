@@ -23,15 +23,24 @@ int main(int argc, char* argv[]) {
         return 1;
     }
 
-    // Create a Company object to manage trips and bookings
-    Company company;
-
     // Read input from input_file
     std::ifstream inFile(argv[1]);
     if (!inFile) {
         std::cerr << "Error: Could not open input file." << std::endl;
         return 1;
     }
+
+    // Write output to output_file
+    std::ofstream outFile(argv[2]);
+    if (!outFile) {
+        std::cerr << "Error: Could not open output file." << std::endl;
+        return 1;
+    }
+
+    // Create a Company object to manage trips and bookings
+    Company company(outFile);
+
+
 
     // Process each line of input
     std::string line;
@@ -69,10 +78,10 @@ int main(int argc, char* argv[]) {
             company.bookTicket(id, name, idType);
         } else if (command == "CANCEL_TICKET") {
             // Cancel a ticket for a trip
-            std::string id;
-            iss >> id;
+            std::string name;
+            iss >> name;
 
-            company.cancelTicket(id);
+            company.cancelTicket(name);
         } else if (command == "APPLY_DISCOUNT") {
             // Apply a discount to the price of a trip
             std::string id;
@@ -88,21 +97,15 @@ int main(int argc, char* argv[]) {
 
     inFile.close();
 
-    // Write output to output_file
-    std::ofstream outFile(argv[2]);
-    if (!outFile) {
-        std::cerr << "Error: Could not open output file." << std::endl;
-        return 1;
-    }
 
     // Write booking information to the output file
-    for (const auto& booking : company.getBookings()) {
+   /* for (const auto& booking : company.getBookings()) {
         outFile << "NAME: " << booking.getName() << std::endl;
         outFile << "ID: " << booking.getID() << std::endl;
         outFile << "TRIP_ID: " << booking.getTrip().getID() << std::endl;
         outFile << "PRICE: $" << booking.getPrice() << std::endl;
         outFile << "-------------------------" << std::endl;
-    }
+    }*/
 
     outFile.close();
 
