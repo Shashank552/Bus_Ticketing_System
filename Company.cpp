@@ -93,14 +93,15 @@ void Company::bookTicket(const std::string& id, const std::string& name, const s
  * @brief Cancels a ticket for a trip.
  * @param id The ID of the booking to cancel.
  */
-void Company::cancelTicket(const std::string& id) {
+/*void Company::cancelTicket(const std::string& id) {
     for (auto it = bookings_.begin(); it != bookings_.end(); ++it) {
         if (it->getID() == id) {
             bookings_.erase(it);
             return;
         }
     }
-}
+}*/
+
 
 /**
  * @brief Applies a discount to the price of a booked trip.
