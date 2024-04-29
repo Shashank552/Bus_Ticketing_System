@@ -57,13 +57,13 @@ const std::vector<Booking>& Company::getBookings() const {
  * @param idType The identification type of the passenger.
  */
 void Company::bookTicket(const std::string& id, const std::string& name, const std::string& idType) {
-    const Trip* trip = findTrip(id);
+    Trip *trip = const_cast<Trip *>(findTrip(id));
     if (trip == nullptr) {
         std::cout << "Trip not found." << std::endl;
         return;
     }
 
-    double price = trip->getPrice();
+    double price = trip->calculatePrice();
     if (idType == "student") {
         price *= 0.85;
     } else if (idType == "military") {
@@ -72,12 +72,18 @@ void Company::bookTicket(const std::string& id, const std::string& name, const s
         price *= 0.8;
     }
 
-    int distance = trip->getDistance();
-    double basePrice = 0.5 * distance;
-    price = std::max(price, basePrice);
+    //int distance = trip->getDistance();
+    //double basePrice = 0.5 * distance;
+    //price = std::max(price, basePrice);
 
     Booking booking(name, idType, *trip);
     booking.setPrice(price);
+
+    while (!trip->addTraveler()) {
+        std::cout << "Trip is full. Please choose another trip." << std::endl;
+        return;
+    }
+
     bookings_.push_back(booking);
 
     std::cout << "Booking successful. Total price: $" << price << std::endl;

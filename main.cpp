@@ -47,10 +47,11 @@ int main(int argc, char* argv[]) {
             int distance;
             std::string driver, busModel;
             int maxTravelers;
+            double pricePerMile;
 
-            iss >> id >> source >> destination >> distance >> driver >> busModel >> maxTravelers;
+            iss >> id >> source >> destination >> distance >> driver >> busModel >> maxTravelers >> pricePerMile;
 
-            Trip trip(source, destination, distance, driver, busModel, maxTravelers);
+            Trip trip(source, destination, distance, driver, busModel, maxTravelers, pricePerMile);
             trip.setID(id);
 
             company.addTrip(trip);

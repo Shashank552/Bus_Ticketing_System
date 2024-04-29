@@ -1,5 +1,10 @@
 NAME: VinayMulamatam
 ID: student
 TRIP_ID: 89651
-PRICE: $1250
+PRICE: $1062.5
+-------------------------
+NAME: AshwiniKalyani
+ID: BUS_TRIPS
+TRIP_ID: 89651
+PRICE: $1000
 -------------------------

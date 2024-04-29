@@ -1,4 +1,6 @@
-ADD_TRIP 89651 NewYorkCity LosAngeles 2500 Shashank SchoolBus 50
+ADD_TRIP 89651 NewYorkCity LosAngeles 2500 Shashank SchoolBus 2 0.5
 BOOK_TICKET 89651 VinayMulamatam student
-APPLY_DISCOUNT 89651 15
+BOOK_TICKET 89651 AshwiniKalyani BUS_TRIPS
+BOOK_TICKET 89651 ShashankMangalapally BUS_TRIPS
+
 REMOVE_TRIP 89651
