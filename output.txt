@@ -1,5 +1,5 @@
 NAME: VinayMulamatam
 ID: student
 TRIP_ID: 89651
-PRICE: $0
+PRICE: $1250
 -------------------------

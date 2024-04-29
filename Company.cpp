@@ -72,6 +72,10 @@ void Company::bookTicket(const std::string& id, const std::string& name, const s
         price *= 0.8;
     }
 
+    int distance = trip->getDistance();
+    double basePrice = 0.5 * distance;
+    price = std::max(price, basePrice);
+
     Booking booking(name, idType, *trip);
     booking.setPrice(price);
     bookings_.push_back(booking);
