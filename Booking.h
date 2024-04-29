@@ -23,12 +23,6 @@ public:
     Booking(const std::string& name, const std::string& id, const Trip& trip);
 
     /**
-     * @brief Gets the name of the passenger.
-     * @return The name of the passenger.
-     */
-    std::string getName() const;
-
-    /**
      * @brief Gets the ID or identification of the passenger.
      * @return The ID of the passenger.
      */
@@ -46,23 +40,25 @@ public:
      */
     double getPrice() const;
 
+    std::string getName() const;
+
     /**
      * @brief Sets the name of the passenger.
      * @param name The name of the passenger.
      */
-    void setName(const std::string& name);
+    //void setName(const std::string& name);
 
     /**
      * @brief Sets the ID or identification of the passenger.
      * @param id The ID of the passenger.
      */
-    void setID(const std::string& id);
+    //void setID(const std::string& id);
 
     /**
      * @brief Sets the trip associated with this booking.
      * @param trip The trip associated with this booking.
      */
-    void setTrip(const Trip& trip);
+    //void setTrip(const Trip& trip);
 
     /**
      * @brief Sets the price of the booking.
@@ -81,6 +77,7 @@ private:
     std::string id_;   ///< The ID or identification of the passenger.
     Trip trip_;        ///< The trip associated with this booking.
     double price_;     ///< The price of the booking.
+    void setID(const std::string &id);
 };
 
 #endif // BOOKING_H

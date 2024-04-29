@@ -15,10 +15,10 @@
  * @param maxTravelers The maximum number of travelers allowed for the trip.
  */
 Trip::Trip(const std::string& source, const std::string& destination, int distance,
-           const std::string& driver, const std::string& busModel, int maxTravelers)
+           const std::string& driver, const std::string& busModel, int maxTravelers, double pricePerMile)
         : id_(""), source_(source), destination_(destination), distance_(distance),
           driver_(driver), busModel_(busModel), maxTravelers_(maxTravelers),
-          currentTravelers_(0), price_(0.0) {}
+          currentTravelers_(0), pricePerMile_(pricePerMile) {}
 
 /**
  * @brief Getter for the source of the trip.
@@ -84,6 +84,10 @@ double Trip::getPrice() const {
     return price_;
 }
 
+double Trip::calculatePrice() const {
+    return distance_ * 0.5;
+}
+
 /**
  * @brief Setter for the source of the trip.
  * @param source The source of the trip.
@@ -131,7 +135,6 @@ void Trip::setBusModel(const std::string& busModel) {
 void Trip::setMaxTravelers(int maxTravelers) {
     maxTravelers_ = maxTravelers;
 }
-
 /**
  * @brief Setter for the current number of travelers on the trip.
  * @param currentTravelers The current number of travelers on the trip.
@@ -144,9 +147,9 @@ void Trip::setCurrentTravelers(int currentTravelers) {
  * @brief Setter for the price of the trip.
  * @param price The price of the trip.
  */
-void Trip::setPrice(double price) {
+/*void Trip::setPrice(double price) {
     price_ = price;
-}
+}*/
 
 /**
  * @brief Setter for the ID of the trip.
@@ -180,10 +183,10 @@ bool Trip::addTraveler() {
  * @brief Removes a traveler from the trip.
  * @return True if the traveler was removed successfully, false otherwise.
  */
-bool Trip::removeTraveler() {
+void Trip::removeTraveler() {
     if (currentTravelers_ > 0) {
         currentTravelers_--;
-        return true;
+
     }
-    return false;
 }
+

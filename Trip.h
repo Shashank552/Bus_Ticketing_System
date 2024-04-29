@@ -27,9 +27,10 @@ public:
      * @param maxTravelers The maximum number of travelers allowed for the trip.
      */
     Trip(const std::string& source, const std::string& destination, int distance,
-         const std::string& driver, const std::string& busModel, int maxTravelers);
+         const std::string& driver, const std::string& busModel, int maxTravelers, double pricePerMile);
 
-    // Getter methods
+
+// Getter methods
     std::string getSource() const;
     std::string getDestination() const;
     int getDistance() const;
@@ -39,6 +40,7 @@ public:
     int getCurrentTravelers() const;
     double getPrice() const;
     std::string getID() const;
+    double calculatePrice() const;
 
     // Setter methods
     void setSource(const std::string& source);
@@ -48,12 +50,12 @@ public:
     void setBusModel(const std::string& busModel);
     void setMaxTravelers(int maxTravelers);
     void setCurrentTravelers(int currentTravelers);
-    void setPrice(double price);
+    //void setPrice(double price);
     void setID(const std::string& id);
 
     // Other methods
     bool addTraveler();
-    bool removeTraveler();
+    void removeTraveler();
 
 private:
     std::string id_;
@@ -65,6 +67,7 @@ private:
     int maxTravelers_;
     int currentTravelers_;
     double price_;
+    double pricePerMile_;
 };
 
 #endif //BUSTICKETINGSYSTEM_TRIP_H

@@ -1,5 +1,13 @@
-NAME: Jane
-ID: Doe
-TRIP_ID: 12345
-PRICE: $0
+Booking successful.
+NAME: VinayMulamatam
+ID: student
+TRIP_ID: 89651
+PRICE: $1062.5
 -------------------------
+Booking successful.
+NAME: AshwiniKalyani
+ID: BUS_TRIPS
+TRIP_ID: 89651
+PRICE: $1000
+-------------------------
+Trip_ID 89651 is full. Please choose another trip.

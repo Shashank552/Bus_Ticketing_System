@@ -9,6 +9,7 @@
 #include <vector>
 #include "trip.h"
 #include "booking.h"
+#include <fstream>
 
 /**
  * @brief Represents a company managing trips and bookings.
@@ -19,6 +20,7 @@ public:
      * @brief Adds a trip to the company's list of trips.
      * @param trip The trip to add.
      */
+     Company(std::ofstream& outFile);
     void addTrip(const Trip& trip);
 
     /**
@@ -69,6 +71,7 @@ public:
 private:
     std::vector<Trip> trips_;    ///< List of trips managed by the company.
     std::vector<Booking> bookings_; ///< List of bookings made with the company.
+    std::ofstream& outFile_;
 };
 
 #endif //BUSTICKETINGSYSTEM_COMPANY_H
