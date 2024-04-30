@@ -1,2 +1,2 @@
-ADD_TRIP 89651 NewYorkCity LosAngeles 2500 Shashank SchoolBus 2 0.5
-ADD_TRIP 89652 NewYorkCity LosAngeles 2500 Shashank SchoolBus 2 0.5
+ADD_TRIP NewYork Boston 200 JohnDoe Volvo9700 2
+ADD_TRIP LosAngeles SanFrancisco 383 JaneDoe MercedesBenz 1
