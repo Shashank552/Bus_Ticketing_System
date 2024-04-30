@@ -13,7 +13,13 @@ std::vector<Booking>& BookingManager::getBookings() {
 void BookingManager::bookTicket(const std::string& id, const std::string& name, const std::string& idType) {
     Trip* trip = tripManager.findTripById(id);
     if (trip == nullptr) {
-        outFile_ << "Trip not found." << std::endl;
+        outFile_ << "TRIP_ID: " << id << " not found. " << name << std::endl;
+        outFile_ << "-------------------------" << std::endl;
+        return;
+    }
+
+    if (trip->getCurrentTravelers() >= trip->getMaxTravelers()) {
+        outFile_ << "TRIP_ID: " << id << " is full. Cannot book ticket. " << name<< std::endl;
         outFile_ << "-------------------------" << std::endl;
         return;
     }
@@ -30,7 +36,7 @@ void BookingManager::bookTicket(const std::string& id, const std::string& name, 
     Booking booking(name, idType, *trip);
     booking.setPrice(price);
 
-    bool success = false;
+ /*   bool success = false;
     while (!success) {
         if (trip->addTraveler()) {
             success = true;
@@ -48,8 +54,8 @@ void BookingManager::bookTicket(const std::string& id, const std::string& name, 
             outFile_ << "Trip not found. Please try again." << std::endl;
             outFile_ << "-------------------------" << std::endl;
         }
-    }
-
+    }*/
+    trip->addTraveler();
     bookings_.push_back(booking);
     outFile_ << "Booking successful." << std::endl;
     outFile_ << "NAME: " << booking.getName() << std::endl;

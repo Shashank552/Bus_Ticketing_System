@@ -92,14 +92,14 @@ int main(int argc, char* argv[]) {
     inFile.close();
 
     // Write booking information to the output file
-    for (const auto& booking : bookingManager.getBookings()) {
+   /* for (const auto& booking : bookingManager.getBookings()) {
         outFile << "NAME: " << booking.getName() << std::endl;
         outFile << "ID: " << booking.getID() << std::endl;
         outFile << "TRIP_ID: " << booking.getTrip().getID() << std::endl;
         outFile << "PRICE: $" << booking.getPrice() << std::endl;
         outFile << "-------------------------" << std::endl;
     }
-
+*/
     outFile.close();
 
     return 0;
