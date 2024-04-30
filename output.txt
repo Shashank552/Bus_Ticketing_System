@@ -1,0 +1,3 @@
+Booked: Shashank - NewYork to Boston | Base Price: $100 | Final Price: $100.00
+!!!Cancelled booking for Shashank!!!
+Booked: Vinay - NewYork to Boston | Base Price: $100 | Final Price: $85.00
