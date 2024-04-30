@@ -10,7 +10,9 @@ ID: BUS_TRIPS
 TRIP_ID: 89651
 PRICE: $1000
 -------------------------
-TRIP_ID: 89651 is full. Cannot book ticket. Shashank2
--------------------------
-TRIP_ID: 89651 is full. Cannot book ticket. Shashank3
+Booking successful.
+NAME: kumar
+ID: military
+TRIP_ID: 89652
+PRICE: $1125
 -------------------------
