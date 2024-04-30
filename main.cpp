@@ -5,6 +5,12 @@
 #include "TripManager.h"
 #include "BookingManager.h"
 
+/**
+ * @brief Reads commands from a file and performs corresponding actions on the TripManager.
+ *
+ * @param inputFile The name of the input file containing commands.
+ * @param tripManager Reference to the TripManager object to perform actions on.
+ */
 void fileCommands(const std::string& inputFile, TripManager& tripManager) {
     std::ifstream file(inputFile);
     if (!file.is_open()) {
@@ -14,7 +20,6 @@ void fileCommands(const std::string& inputFile, TripManager& tripManager) {
 
     std::string line;
     while (getline(file, line)) {
-
         std::istringstream iss(line);
         std::string command, source, destination, driver, busModel;
         double distance;
@@ -23,7 +28,6 @@ void fileCommands(const std::string& inputFile, TripManager& tripManager) {
         if (command == "ADD_TRIP") {
             iss >> id >> source >> destination >> distance >> driver >> busModel >> maxTravelers;
             tripManager.addTrip(source, destination, distance, driver, busModel, maxTravelers);
-
         } else if (command == "REMOVE_TRIP") {
             iss >> id;
             tripManager.removeTrip(id);
@@ -32,6 +36,13 @@ void fileCommands(const std::string& inputFile, TripManager& tripManager) {
     file.close();
 }
 
+/**
+ * @brief Interacts with the user and performs corresponding actions on the TripManager and BookingManager.
+ *
+ * @param tripManager Reference to the TripManager object to perform actions on.
+ * @param bookingManager Reference to the BookingManager object to perform actions on.
+ * @param outputFile The name of the output file to write logs to.
+ */
 void userCommands(TripManager& tripManager, BookingManager& bookingManager, const std::string& outputFile) {
     std::string command;
     while (true) {
@@ -76,11 +87,19 @@ void userCommands(TripManager& tripManager, BookingManager& bookingManager, cons
     }
 }
 
-
+/**
+ * @brief The main function that orchestrates the program flow.
+ *
+ * @param argc The number of command-line arguments.
+ * @param argv The array of command-line arguments.
+ * @return int The exit status of the program.
+ */
 int main(int argc, char** argv) {
+    // Default file names for input and output
     std::string inputFile = "default_input.txt";
     std::string outputFile = "default_output.txt";
 
+    // Parse command-line arguments to override default file names
     for (int i = 1; i < argc; i++) {
         if (std::string(argv[i]) == "-i" && i + 1 < argc) {
             inputFile = argv[i + 1];
@@ -89,11 +108,15 @@ int main(int argc, char** argv) {
         }
     }
 
+    // Create instances of Company, TripManager, and BookingManager
     Company company;
     TripManager tripManager(company);
     BookingManager bookingManager(company);
 
+    // Process commands from input file
     fileCommands(inputFile, tripManager);
+
+    // Interact with the user and process commands
     userCommands(tripManager, bookingManager, outputFile);
 
     return 0;
