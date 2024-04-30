@@ -7,16 +7,21 @@
 #include "Booking.h"
 #include <vector>
 #include <fstream>
-
+#include "TripManager.h"
 class BookingManager {
 public:
-    BookingManager(std::ofstream& outFile);
+    std::vector<Booking>& getBookings();
+    BookingManager(TripManager& tripManager, std::ofstream& outFile);
     void bookTicket(const std::string& id, const std::string& name, const std::string& idType);
     void cancelTicket(const std::string& name);
     void applyDiscount(const std::string& id, double discount);
 
 private:
+
     std::vector<Booking> bookings_;
+    TripManager& tripManager;
+
+    std::ofstream &outFile_;
 };
 
 

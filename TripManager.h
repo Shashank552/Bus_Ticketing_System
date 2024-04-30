@@ -9,9 +9,10 @@
 
 class TripManager {
 public:
+    std::vector<Trip>& getTrips();
     void addTrip(Trip trip);
     void removeTrip(const std::string& id);
-    const Trip* findTrip(const std::string& id) const;
+     Trip* findTripById(const std::string& id);
 
 private:
 
