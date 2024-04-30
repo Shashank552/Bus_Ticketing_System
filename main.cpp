@@ -14,7 +14,7 @@ void processFileCommands(const std::string& inputFilePath, TripManager& tripMana
 
     std::string line;
     while (getline(file, line)) {
-        //std::cout << "Processing line: " << line << std::endl;
+
         std::istringstream iss(line);
         std::string command, source, destination, driver, busModel;
         double distance;
@@ -23,11 +23,10 @@ void processFileCommands(const std::string& inputFilePath, TripManager& tripMana
         if (command == "ADD_TRIP") {
             iss >> id >> source >> destination >> distance >> driver >> busModel >> maxTravelers;
             tripManager.addTrip(source, destination, distance, driver, busModel, maxTravelers);
-            //std::cout << "Trip available from " << source << " to " << destination << std::endl;
+
         } else if (command == "REMOVE_TRIP") {
             iss >> id;
             tripManager.removeTrip(id);
-            //std::cout << "Removed trip with ID " << id << std::endl;
         }
     }
     file.close();
@@ -40,9 +39,12 @@ void processUserCommands(TripManager& tripManager, BookingManager& bookingManage
         std::cin >> command;
         if (command == "VIEW_TRIPS") {
             const std::vector<Trip>& trips = tripManager.getTrips();
+            std::cout << "=======================================================" << std::endl;
+            std:: cout << "The Available Trips are: " << std::endl;
             for (const auto& trip : trips) {
-                std::cout << "Trip from " << trip.getSource() << " to " << trip.getDestination() << " (" << trip.getDistance() << " miles)" << std::endl;
+                std::cout << " Trip "<< trip.getId() << " from " << trip.getSource() << " to " << trip.getDestination() << " (" << trip.getDistance() << " miles)" << std::endl;
             }
+            std::cout << "========================================================" << std::endl;
         } else if (command == "BOOK_TICKET") {
             std::string destination, name;
             std::cout << "Enter your name: ";
