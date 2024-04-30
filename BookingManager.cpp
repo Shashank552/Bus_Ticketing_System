@@ -9,7 +9,8 @@ BookingManager::BookingManager(Company& comp) : company(comp) {}
 bool BookingManager::bookTicket(const Trip& trip, std::string name, bool isStudent, bool isMilitary, bool isMember) {
     // Check if trip has reached its maximum travelers limit
     if (tripBookings[trip.getId()] >= trip.getMaxTravelers()) {
-        std::cout << "Booking failed: Trip is fully booked." << std::endl;
+        std::cout << "\n!!!Booking failed. TRIP_ID " << trip.getId() << " is fully booked!!!" << std::endl;
+        std:: cout << "Please enter command VIEW_TRIPS to choose another trip." << std::endl;
         return false;
     }
 
@@ -36,6 +37,7 @@ void BookingManager::cancelBooking(std::string name) {
             return;
         }
     }
+    std:: cout << "\n!!!No ticket found with name: " << name << "!!!" <<std:: endl;
 }
 
 void BookingManager::writeLogs(const std::string& outputFile) {
