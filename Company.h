@@ -72,6 +72,7 @@ private:
     std::vector<Trip> trips_;    ///< List of trips managed by the company.
     std::vector<Booking> bookings_; ///< List of bookings made with the company.
     std::ofstream& outFile_;
+    ///< List of bookings made with the company.
 };
 
 #endif //BUSTICKETINGSYSTEM_COMPANY_H
