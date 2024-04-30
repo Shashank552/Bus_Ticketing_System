@@ -50,7 +50,6 @@ public:
     void setBusModel(const std::string& busModel);
     void setMaxTravelers(int maxTravelers);
     void setCurrentTravelers(int currentTravelers);
-    //void setPrice(double price);
     void setID(const std::string& id);
 
     // Other methods
@@ -66,7 +65,6 @@ private:
     std::string busModel_;
     int maxTravelers_;
     int currentTravelers_;
-    double price_;
     double pricePerMile_;
 };
 
