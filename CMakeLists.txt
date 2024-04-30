@@ -9,4 +9,6 @@ add_executable(BusTicketingSystem main.cpp
         Booking.cpp
         Booking.h
         Company.h
-        Company.cpp)
+        Company.cpp
+        TripManager.cpp
+        BookingManager.cpp)

@@ -17,8 +17,6 @@ public:
 
 private:
     std::vector<Booking> bookings_;
-
-
 };
 
 
