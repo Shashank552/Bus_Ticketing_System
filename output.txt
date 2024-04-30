@@ -22,7 +22,3 @@ ID: BUS_TRIPS
 TRIP_ID: 89652
 PRICE: $1000
 -------------------------
-TRIP_ID: 89651 is full. Cannot book ticket.shashank
--------------------------
-TRIP_ID: 89652 is full. Cannot book ticket.shank
--------------------------
