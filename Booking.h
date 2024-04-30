@@ -8,7 +8,7 @@
 
 class Booking {
 public:
-    Booking(const Trip& trip, std::string name, bool isStudent, bool isMilitary, bool isMember);
+    Booking(const Trip& trip, std::string name, bool isStudent, bool isMilitaryMember, bool isClubMember);
 
     double calculatePrice() const;
     std::string getReceipt() const;
@@ -21,8 +21,8 @@ private:
     std::string passengerName;
     Trip trip;
     bool isStudent;
-    bool isMilitary;
-    bool isMember;
+    bool isMilitaryMember;
+    bool isClubMember;
 };
 
 #endif

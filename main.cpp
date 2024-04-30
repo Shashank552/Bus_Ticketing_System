@@ -5,10 +5,10 @@
 #include "TripManager.h"
 #include "BookingManager.h"
 
-void processFileCommands(const std::string& inputFilePath, TripManager& tripManager) {
-    std::ifstream file(inputFilePath);
+void fileCommands(const std::string& inputFile, TripManager& tripManager) {
+    std::ifstream file(inputFile);
     if (!file.is_open()) {
-        std::cerr << "Failed to open file: " << inputFilePath << std::endl;
+        std::cerr << "Failed to open file: " << inputFile << std::endl;
         return;
     }
 
@@ -32,7 +32,7 @@ void processFileCommands(const std::string& inputFilePath, TripManager& tripMana
     file.close();
 }
 
-void processUserCommands(TripManager& tripManager, BookingManager& bookingManager, const std::string& outputFilePath) {
+void userCommands(TripManager& tripManager, BookingManager& bookingManager, const std::string& outputFile) {
     std::string command;
     while (true) {
         std::cout << "Enter command (BOOK_TICKET, CANCEL_TICKET, VIEW_TRIPS, or EXIT): ";
@@ -53,14 +53,14 @@ void processUserCommands(TripManager& tripManager, BookingManager& bookingManage
             std::cin >> destination;
             try {
                 const Trip& trip = tripManager.findTripByDestination(destination);
-                bool  isStudent, isMilitary, isMember;
+                bool  isStudent, isMilitaryMember, isClubMember;
                 std::cout << "\nBooking online? or Are you a student? (1 for yes, 0 for no): ";
                 std::cin >> isStudent;
                 std::cout << "\nAre you military? or Are you veteran? (1 for yes, 0 for no): ";
-                std::cin >> isMilitary;
+                std::cin >> isMilitaryMember;
                 std::cout << "\nAre you a club member of BUS_TRIPS? (1 for yes, 0 for no): ";
-                std::cin >> isMember;
-                bookingManager.bookTicket(trip, name, isStudent, isMilitary, isMember);
+                std::cin >> isClubMember;
+                bookingManager.bookTicket(trip, name, isStudent, isMilitaryMember, isClubMember);
             } catch (const std::runtime_error& e) {
                 std::cout << "Error: " << e.what() << std::endl;
             }
@@ -68,9 +68,9 @@ void processUserCommands(TripManager& tripManager, BookingManager& bookingManage
             std::string name;
             std::cout << "Enter the name on the booking to cancel: ";
             std::cin >> name;
-            bookingManager.cancelBooking(name);
+            bookingManager.cancelTicket(name);
         } else if (command == "EXIT") {
-            bookingManager.writeLogs(outputFilePath);
+            bookingManager.writeLogs(outputFile);
             break;
         }
     }
@@ -78,14 +78,14 @@ void processUserCommands(TripManager& tripManager, BookingManager& bookingManage
 
 
 int main(int argc, char** argv) {
-    std::string inputFilePath = "default_input.txt";
-    std::string outputFilePath = "default_output.txt";
+    std::string inputFile = "default_input.txt";
+    std::string outputFile = "default_output.txt";
 
     for (int i = 1; i < argc; i++) {
         if (std::string(argv[i]) == "-i" && i + 1 < argc) {
-            inputFilePath = argv[i + 1];
+            inputFile = argv[i + 1];
         } else if (std::string(argv[i]) == "-o" && i + 1 < argc) {
-            outputFilePath = argv[i + 1];
+            outputFile = argv[i + 1];
         }
     }
 
@@ -93,8 +93,8 @@ int main(int argc, char** argv) {
     TripManager tripManager(company);
     BookingManager bookingManager(company);
 
-    processFileCommands(inputFilePath, tripManager);
-    processUserCommands(tripManager, bookingManager, outputFilePath);
+    fileCommands(inputFile, tripManager);
+    userCommands(tripManager, bookingManager, outputFile);
 
     return 0;
 }

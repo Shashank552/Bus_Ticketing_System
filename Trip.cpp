@@ -3,8 +3,8 @@
 Trip::Trip()
         : id(0), source(""), destination(""), distance(0.0), driver(""), busModel(""), maxTravelers(0) {}
 
-Trip::Trip(int id, std::string src, std::string dest, double dist, std::string drv, std::string bus, int maxTrav)
-        : id(id), source(src), destination(dest), distance(dist), driver(drv), busModel(bus), maxTravelers(maxTrav) {}
+Trip::Trip(int id, std::string source, std::string destination, double distance, std::string busDriver, std::string busModel, int maxTraveler)
+        : id(id), source(source), destination(destination), distance(distance), driver(busDriver), busModel(busModel), maxTravelers(maxTraveler) {}
 
 int Trip::getId() const {
     return id;

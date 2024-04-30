@@ -10,8 +10,8 @@
 class BookingManager {
 public:
     BookingManager(Company& company);
-    bool bookTicket(const Trip& trip, std::string name, bool isStudent, bool isMilitary, bool isMember);
-    void cancelBooking(std::string name);
+    bool bookTicket(const Trip& trip, std::string name, bool isStudent, bool isMilitaryMember, bool isClubMember);
+    void cancelTicket(std::string name);
     void writeLogs(const std::string& outputFile);
 
 private:

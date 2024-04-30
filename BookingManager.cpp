@@ -6,7 +6,7 @@
 
 BookingManager::BookingManager(Company& comp) : company(comp) {}
 
-bool BookingManager::bookTicket(const Trip& trip, std::string name, bool isStudent, bool isMilitary, bool isMember) {
+bool BookingManager::bookTicket(const Trip& trip, std::string name, bool isStudent, bool isMilitaryMember, bool isClubMember) {
     // Check if trip has reached its maximum travelers limit
     if (tripBookings[trip.getId()] >= trip.getMaxTravelers()) {
         std::cout << "\n!!!Booking failed. TRIP_ID " << trip.getId() << " is fully booked!!!" << std::endl;
@@ -14,7 +14,7 @@ bool BookingManager::bookTicket(const Trip& trip, std::string name, bool isStude
         return false;
     }
 
-    Booking newBooking(trip, name, isStudent, isMilitary, isMember);
+    Booking newBooking(trip, name, isStudent, isMilitaryMember, isClubMember);
     bookings.push_back(newBooking);
     tripBookings[trip.getId()]++;  // Increment the booking count for the trip
     std::  cout << "\nBooking Successfull!!" << std::endl << newBooking.getReceipt() << std::endl;
@@ -22,12 +22,12 @@ bool BookingManager::bookTicket(const Trip& trip, std::string name, bool isStude
     std::ostringstream stream;
     stream << "Booked: " << name << " - " << trip.getSource() << " to " << trip.getDestination()
            << " | Base Price: $" << trip.getDistance() * 0.5
-           << " | Final Price: $" << std::fixed << std::setprecision(2) << newBooking.calculatePrice();
+           << " | Final Price: $" << newBooking.calculatePrice();
     logs.push_back(stream.str());
     return true;
 }
 
-void BookingManager::cancelBooking(std::string name) {
+void BookingManager::cancelTicket(std::string name) {
     for (auto it = bookings.begin(); it != bookings.end(); ++it) {
         if (it->getName() == name) {
             tripBookings[it->getTrip().getId()]--;  // Decrement the booking count
