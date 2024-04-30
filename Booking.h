@@ -52,7 +52,7 @@ public:
      * @brief Sets the ID or identification of the passenger.
      * @param id The ID of the passenger.
      */
-    //void setID(const std::string& id);
+    void setID(const std::string& id);
 
     /**
      * @brief Sets the trip associated with this booking.
@@ -77,7 +77,6 @@ private:
     std::string id_;   ///< The ID or identification of the passenger.
     Trip trip_;        ///< The trip associated with this booking.
     double price_;     ///< The price of the booking.
-    void setID(const std::string &id);
 };
 
 #endif // BOOKING_H

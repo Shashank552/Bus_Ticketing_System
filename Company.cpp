@@ -13,29 +13,30 @@ Company::Company(std::ofstream& outFile) : outFile_(outFile) {}
  * @brief Adds a new trip to the company's list of trips.
  * @param trip The trip to be added.
  */
-void Company::addTrip(const Trip& trip) {
+/*void Company::addTrip(const Trip& trip) {
     trips_.push_back(trip);
 }
-
+*/
 /**
  * @brief Removes a trip from the company's list of trips based on its ID.
  * @param id The ID of the trip to be removed.
  */
-void Company::removeTrip(const std::string& id) {
+
+/*void Company::removeTrip(const std::string& id) {
     for (auto it = trips_.begin(); it != trips_.end(); ++it) {
         if (it->getID() == id) {
             trips_.erase(it);
             return;
         }
     }
-}
+}*/
 
 /**
  * @brief Finds a trip in the company's list of trips based on its ID.
  * @param id The ID of the trip to find.
  * @return A pointer to the found trip, or nullptr if not found.
  */
-const Trip* Company::findTrip(const std::string& id) const {
+/*const Trip* Company::findTrip(const std::string& id) const {
     for (const auto& trip : trips_) {
         if (trip.getID() == id) {
             return &trip;
@@ -43,7 +44,7 @@ const Trip* Company::findTrip(const std::string& id) const {
     }
     return nullptr;
 }
-
+*/
 /**
  * @brief Retrieves the list of bookings made with the company.
  * @return A constant reference to the vector of bookings.
@@ -58,7 +59,7 @@ const std::vector<Booking>& Company::getBookings() const {
  * @param name The name of the passenger.
  * @param idType The identification type of the passenger.
  */
-void Company::bookTicket(const std::string& id, const std::string& name, const std::string& idType) {
+/*void Company::bookTicket(const std::string& id, const std::string& name, const std::string& idType) {
     Trip *trip = const_cast<Trip *>(findTrip(id));
     if (trip == nullptr) {
         outFile_ << "Trip id with "<< id << " not found." << std::endl;
@@ -94,13 +95,13 @@ void Company::bookTicket(const std::string& id, const std::string& name, const s
     outFile_ << "TRIP_ID: " << booking.getTrip().getID() << std::endl;
     outFile_ << "PRICE: $" << price << std::endl;
     outFile_ << "-------------------------" << std::endl;
-}
+}*/
 
 /**
  * @brief Cancels a ticket for a trip.
  * @param id The ID of the booking to cancel.
  */
-void Company::cancelTicket(const std::string& name) {
+/*void Company::cancelTicket(const std::string& name) {
     for (auto it = bookings_.begin(); it != bookings_.end(); ++it) {
         if (it->getName() == name) {
             const std::string& tripId = it->getTrip().getID();
@@ -120,22 +121,21 @@ void Company::cancelTicket(const std::string& name) {
     outFile_ << "Booking not found." << std::endl;
     outFile_ << "-------------------------" << std::endl;
 
-}
+}*/
 
 /**
  * @brief Applies a discount to the price of a booked trip.
  * @param id The ID of the booked trip.
  * @param discount The discount percentage to apply.
  */
-void Company::applyDiscount(const std::string& id, double discount) {
+/*void Company::applyDiscount(const std::string& id, double discount) {
     for (auto& booking : bookings_) {
         if (booking.getID() == id) {
             booking.applyDiscount(discount);
             return;
         }
     }
-}
-
+}*/
 /**
  * @brief Prints information about all trips managed by the company.
  */
