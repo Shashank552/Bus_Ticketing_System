@@ -16,9 +16,3 @@ ID: military
 TRIP_ID: 89652
 PRICE: $1125
 -------------------------
-Booking successful.
-NAME: Ashw
-ID: BUS_TRIPS
-TRIP_ID: 89652
-PRICE: $1000
--------------------------
