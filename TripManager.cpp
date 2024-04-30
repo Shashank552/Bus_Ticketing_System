@@ -16,9 +16,9 @@ void TripManager::removeTrip(int id) {
     auto it = trips.find(id);
     if (it != trips.end()) {
         trips.erase(it);
-        std::cout << "Trip_ID " << id << " has been removed." << std::endl;
+        std::cout << "!!!Trip_ID " << id << " has been removed!!!" << std::endl;
     } else {
-        std::cout << "Trip ID " << id << " not found." << std::endl;
+        std::cout << "!!!Trip ID " << id << " not found!!!" << std::endl;
     }
 }
 
@@ -28,7 +28,7 @@ Trip& TripManager::findTripByDestination(const std::string& destination) {
             return pair.second;
         }
     }
-    throw std::runtime_error("\n Trip to the specified destination does not exist.");
+    throw std::runtime_error("\n!!!Trip to the specified destination does not exist!!!");
 }
 
 const std::vector<Trip>& TripManager::getTrips() const {
