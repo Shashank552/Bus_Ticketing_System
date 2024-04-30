@@ -1,4 +1,0 @@
-Booked: Shashank - NewYork to Boston | Final Price: $85.00
-Booked: Ashwini - NewYork to Boston | Final Price: $90.00
-Cancelled booking for Shashank
-Booked: Vinay - NewYork to Boston | Final Price: $80.00

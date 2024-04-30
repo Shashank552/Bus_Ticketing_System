@@ -16,6 +16,8 @@ bool BookingManager::bookTicket(const Trip& trip, std::string name, bool isOnlin
     Booking newBooking(trip, name, isOnline, isStudent, isMilitary, isMember);
     bookings.push_back(newBooking);
     tripBookings[trip.getId()]++;  // Increment the booking count for the trip
+    std::  cout << "Booking Successfull " << "from " << trip.getSource() << " to " << trip.getDestination() << std::endl;
+
     std::ostringstream stream;
     stream << "Booked: " << name << " - " << trip.getSource() << " to " << trip.getDestination()
            << " | Final Price: $" << std::fixed << std::setprecision(2) << newBooking.calculatePrice();
@@ -28,6 +30,7 @@ void BookingManager::cancelBooking(std::string name) {
         if (it->getName() == name) {
             tripBookings[it->getTrip().getId()]--;  // Decrement the booking count
             logs.push_back("Cancelled booking for " + name);
+            std:: cout << "\n Ticket cancelled for " << name << std::endl ;
             bookings.erase(it);
             return;
         }

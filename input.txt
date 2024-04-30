@@ -1,2 +1,2 @@
-ADD_TRIP NewYork Boston 200 JohnDoe Volvo9700 2
-ADD_TRIP LosAngeles SanFrancisco 383 JaneDoe MercedesBenz 1
+ADD_TRIP 1 NewYork Boston 200 JohnDoe Volvo9700 2
+ADD_TRIP 2 LosAngeles SanFrancisco 383 JaneDoe MercedesBenz 1

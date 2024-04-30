@@ -14,20 +14,20 @@ void processFileCommands(const std::string& inputFilePath, TripManager& tripMana
 
     std::string line;
     while (getline(file, line)) {
-        std::cout << "Processing line: " << line << std::endl;
+        //std::cout << "Processing line: " << line << std::endl;
         std::istringstream iss(line);
         std::string command, source, destination, driver, busModel;
         double distance;
         int maxTravelers, id;
         iss >> command;
         if (command == "ADD_TRIP") {
-            iss >> source >> destination >> distance >> driver >> busModel >> maxTravelers;
+            iss >> id >> source >> destination >> distance >> driver >> busModel >> maxTravelers;
             tripManager.addTrip(source, destination, distance, driver, busModel, maxTravelers);
-            std::cout << "Added trip from " << source << " to " << destination << std::endl;
+            //std::cout << "Trip available from " << source << " to " << destination << std::endl;
         } else if (command == "REMOVE_TRIP") {
             iss >> id;
             tripManager.removeTrip(id);
-            std::cout << "Removed trip with ID " << id << std::endl;
+            //std::cout << "Removed trip with ID " << id << std::endl;
         }
     }
     file.close();
@@ -52,13 +52,13 @@ void processUserCommands(TripManager& tripManager, BookingManager& bookingManage
             try {
                 const Trip& trip = tripManager.findTripByDestination(destination);
                 bool isOnline, isStudent, isMilitary, isMember;
-                std::cout << "Booking online? (1 for yes, 0 for no): ";
+                std::cout << "\n Booking online? (1 for yes, 0 for no): ";
                 std::cin >> isOnline;
-                std::cout << "Are you a student? (1 for yes, 0 for no): ";
+                std::cout << "\n Are you a student? (1 for yes, 0 for no): ";
                 std::cin >> isStudent;
-                std::cout << "Are you military? (1 for yes, 0 for no): ";
+                std::cout << "\n Are you military? (1 for yes, 0 for no): ";
                 std::cin >> isMilitary;
-                std::cout << "Are you a club member? (1 for yes, 0 for no): ";
+                std::cout << "\n Are you a club member? (1 for yes, 0 for no): ";
                 std::cin >> isMember;
                 bookingManager.bookTicket(trip, name, isOnline, isStudent, isMilitary, isMember);
             } catch (const std::runtime_error& e) {
