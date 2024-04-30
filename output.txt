@@ -1,18 +1,4 @@
-Booking successful.
-NAME: VinayMulamatam
-ID: student
-TRIP_ID: 89651
-PRICE: $1062.5
--------------------------
-Booking successful.
-NAME: AshwiniKalyani
-ID: BUS_TRIPS
-TRIP_ID: 89651
-PRICE: $1000
--------------------------
-Booking successful.
-NAME: kumar
-ID: military
-TRIP_ID: 89652
-PRICE: $1125
--------------------------
+Booked: Shashank - NewYork to Boston | Final Price: $85.00
+Booked: Ashwini - NewYork to Boston | Final Price: $90.00
+Cancelled booking for Shashank
+Booked: Vinay - NewYork to Boston | Final Price: $80.00

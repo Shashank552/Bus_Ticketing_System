@@ -1,25 +1,22 @@
-//
-// Created by mulam on 4/29/2024.
-//
+#ifndef TRIP_MANAGER_H
+#define TRIP_MANAGER_H
 
-#ifndef BUSTICKETINGSYSTEM_TRIPMANAGER_H
-#define BUSTICKETINGSYSTEM_TRIPMANAGER_H
+#include "Company.h"
+#include <map>
 #include "Trip.h"
-#include <vector>
 
 class TripManager {
 public:
-    std::vector<Trip>& getTrips();
-    void addTrip(Trip trip);
-    void removeTrip(const std::string& id);
-     Trip* findTripById(const std::string& id);
+    TripManager(Company& company);
+    void addTrip(std::string source, std::string destination, double distance, std::string driver, std::string busModel, int maxTravelers);
+    void removeTrip(int id);
+    Trip& findTripByDestination(const std::string& destination);
+    const std::vector<Trip>& getTrips() const;
 
 private:
-
-    std::vector<Trip> trips_;
-
-
+    Company& company;
+    std::map<int, Trip> trips;
+    static int nextTripId;  // Static variable to hold the next ID
 };
 
-
-#endif //BUSTICKETINGSYSTEM_TRIPMANAGER_H
+#endif

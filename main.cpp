@@ -1,106 +1,100 @@
 #include <iostream>
 #include <fstream>
-#include <string>
 #include <sstream>
-#include "Company.h"
+#include <string>
 #include "TripManager.h"
 #include "BookingManager.h"
 
-int main(int argc, char* argv[]) {
-    // Check if the correct number of command line arguments is provided
-    if (argc != 3) {
-        std::cerr << "Usage: " << argv[0] << " input_file output_file" << std::endl;
-        return 1;
+void processFileCommands(const std::string& inputFilePath, TripManager& tripManager) {
+    std::ifstream file(inputFilePath);
+    if (!file.is_open()) {
+        std::cerr << "Failed to open file: " << inputFilePath << std::endl;
+        return;
     }
 
-    // Read input from input_file
-    std::ifstream inFile(argv[1]);
-    if (!inFile) {
-        std::cerr << "Error: Could not open input file." << std::endl;
-        return 1;
-    }
-
-    // Write output to output_file
-    std::ofstream outFile(argv[2]);
-    if (!outFile) {
-        std::cerr << "Error: Could not open output file." << std::endl;
-        return 1;
-    }
-
-    // Create a TripManager to manage trips
-    TripManager tripManager;
-
-    // Create a BookingManager to manage bookings
-    BookingManager bookingManager(tripManager,outFile);
-
-    // Create a Company object to manage trips and bookings
-    Company company(outFile);
-
-    // Process each line of input
     std::string line;
-    while (std::getline(inFile, line)) {
+    while (getline(file, line)) {
+        std::cout << "Processing line: " << line << std::endl;
         std::istringstream iss(line);
-        std::string command;
+        std::string command, source, destination, driver, busModel;
+        double distance;
+        int maxTravelers, id;
         iss >> command;
-
-        // Perform the appropriate action based on the command
         if (command == "ADD_TRIP") {
-            // Extract trip details from input and add the trip to the TripManager
-            std::string id, source, destination;
-            int distance;
-            std::string driver, busModel;
-            int maxTravelers;
-            double pricePerMile;
-
-            iss >> id >> source >> destination >> distance >> driver >> busModel >> maxTravelers >> pricePerMile;
-
-            Trip trip(source, destination, distance, driver, busModel, maxTravelers, pricePerMile);
-            trip.setID(id);
-
-            tripManager.addTrip(trip);
+            iss >> source >> destination >> distance >> driver >> busModel >> maxTravelers;
+            tripManager.addTrip(source, destination, distance, driver, busModel, maxTravelers);
+            std::cout << "Added trip from " << source << " to " << destination << std::endl;
         } else if (command == "REMOVE_TRIP") {
-            // Remove a trip from the TripManager
-            std::string id;
             iss >> id;
-
             tripManager.removeTrip(id);
+            std::cout << "Removed trip with ID " << id << std::endl;
+        }
+    }
+    file.close();
+}
+
+void processUserCommands(TripManager& tripManager, BookingManager& bookingManager, const std::string& outputFilePath) {
+    std::string command;
+    while (true) {
+        std::cout << "Enter command (BOOK_TICKET, CANCEL_TICKET, VIEW_TRIPS, or EXIT): ";
+        std::cin >> command;
+        if (command == "VIEW_TRIPS") {
+            const std::vector<Trip>& trips = tripManager.getTrips();
+            for (const auto& trip : trips) {
+                std::cout << "Trip from " << trip.getSource() << " to " << trip.getDestination() << " (" << trip.getDistance() << " miles)" << std::endl;
+            }
         } else if (command == "BOOK_TICKET") {
-            // Book a ticket for a trip
-            std::string id, name, idType;
-            iss >> id >> name >> idType;
-
-            bookingManager.bookTicket(id, name, idType);
+            std::string destination, name;
+            std::cout << "Enter your name: ";
+            std::cin >> name;
+            std::cout << "Enter destination: ";
+            std::cin >> destination;
+            try {
+                const Trip& trip = tripManager.findTripByDestination(destination);
+                bool isOnline, isStudent, isMilitary, isMember;
+                std::cout << "Booking online? (1 for yes, 0 for no): ";
+                std::cin >> isOnline;
+                std::cout << "Are you a student? (1 for yes, 0 for no): ";
+                std::cin >> isStudent;
+                std::cout << "Are you military? (1 for yes, 0 for no): ";
+                std::cin >> isMilitary;
+                std::cout << "Are you a club member? (1 for yes, 0 for no): ";
+                std::cin >> isMember;
+                bookingManager.bookTicket(trip, name, isOnline, isStudent, isMilitary, isMember);
+            } catch (const std::runtime_error& e) {
+                std::cout << "Error: " << e.what() << std::endl;
+            }
         } else if (command == "CANCEL_TICKET") {
-            // Cancel a ticket for a trip
             std::string name;
-            iss >> name;
+            std::cout << "Enter the name on the booking to cancel: ";
+            std::cin >> name;
+            bookingManager.cancelBooking(name);
+        } else if (command == "EXIT") {
+            bookingManager.writeLogs(outputFilePath);
+            break;
+        }
+    }
+}
 
-            bookingManager.cancelTicket(name);
-        } else if (command == "APPLY_DISCOUNT") {
-            // Apply a discount to the price of a trip
-            std::string id;
-            double discount;
-            iss >> id >> discount;
 
-            bookingManager.applyDiscount(id, discount);
-        } else if (command == "PRINT_TRIPS") {
-            // Print information about all trips managed by the company
-            company.printTrips();
+int main(int argc, char** argv) {
+    std::string inputFilePath = "default_input.txt";
+    std::string outputFilePath = "default_output.txt";
+
+    for (int i = 1; i < argc; i++) {
+        if (std::string(argv[i]) == "-i" && i + 1 < argc) {
+            inputFilePath = argv[i + 1];
+        } else if (std::string(argv[i]) == "-o" && i + 1 < argc) {
+            outputFilePath = argv[i + 1];
         }
     }
 
-    inFile.close();
+    Company company;
+    TripManager tripManager(company);
+    BookingManager bookingManager(company);
 
-    // Write booking information to the output file
-   /* for (const auto& booking : bookingManager.getBookings()) {
-        outFile << "NAME: " << booking.getName() << std::endl;
-        outFile << "ID: " << booking.getID() << std::endl;
-        outFile << "TRIP_ID: " << booking.getTrip().getID() << std::endl;
-        outFile << "PRICE: $" << booking.getPrice() << std::endl;
-        outFile << "-------------------------" << std::endl;
-    }
-*/
-    outFile.close();
+    processFileCommands(inputFilePath, tripManager);
+    processUserCommands(tripManager, bookingManager, outputFilePath);
 
     return 0;
 }
