@@ -51,16 +51,14 @@ void processUserCommands(TripManager& tripManager, BookingManager& bookingManage
             std::cin >> destination;
             try {
                 const Trip& trip = tripManager.findTripByDestination(destination);
-                bool isOnline, isStudent, isMilitary, isMember;
-                std::cout << "\n Booking online? (1 for yes, 0 for no): ";
-                std::cin >> isOnline;
-                std::cout << "\n Are you a student? (1 for yes, 0 for no): ";
+                bool  isStudent, isMilitary, isMember;
+                std::cout << "\nBooking online? or Are you a student? (1 for yes, 0 for no): ";
                 std::cin >> isStudent;
-                std::cout << "\n Are you military? (1 for yes, 0 for no): ";
+                std::cout << "\nAre you military? or Are you veteran? (1 for yes, 0 for no): ";
                 std::cin >> isMilitary;
-                std::cout << "\n Are you a club member? (1 for yes, 0 for no): ";
+                std::cout << "\nAre you a club member of BUS_TRIPS? (1 for yes, 0 for no): ";
                 std::cin >> isMember;
-                bookingManager.bookTicket(trip, name, isOnline, isStudent, isMilitary, isMember);
+                bookingManager.bookTicket(trip, name, isStudent, isMilitary, isMember);
             } catch (const std::runtime_error& e) {
                 std::cout << "Error: " << e.what() << std::endl;
             }
