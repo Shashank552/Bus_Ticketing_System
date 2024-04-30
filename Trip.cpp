@@ -81,7 +81,7 @@ int Trip::getCurrentTravelers() const {
  * @return The price of the trip.
  */
 double Trip::getPrice() const {
-    return price_;
+    return pricePerMile_;
 }
 
 double Trip::calculatePrice() const {

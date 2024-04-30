@@ -53,7 +53,7 @@ public:
     void setID(const std::string& id);
 
     // Other methods
-    bool addTraveler();
+    bool addTraveler() ;
     void removeTraveler();
 
 private:

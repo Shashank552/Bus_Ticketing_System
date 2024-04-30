@@ -3,6 +3,9 @@
 //
 
 #include "TripManager.h"
+std::vector<Trip>& TripManager::getTrips() {
+    return trips_;
+}
 void TripManager::addTrip(Trip trip) {
     trips_.push_back(trip);
 }
@@ -16,11 +19,12 @@ void TripManager::removeTrip(const std::string& id) {
     }
 }
 
-const Trip* TripManager::findTrip(const std::string& id) const {
-    for (const auto& trip : trips_) {
+ Trip* TripManager::findTripById(const std::string &id)  {
+    for ( auto& trip : trips_) {
         if (trip.getID() == id) {
             return &trip;
         }
     }
     return nullptr;
+
 }
