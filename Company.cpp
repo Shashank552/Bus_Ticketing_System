@@ -83,7 +83,7 @@ const std::vector<Booking>& Company::getBookings() const {
     booking.setPrice(price);
 
     while (!trip->addTraveler()) {
-        outFile_ << "Trip_ID " << id << " is full. Please choose another trip." << std::endl;
+        outFile_ << "Trip_id  " << id << " is full. Please choose another trip." << std::endl;
         return;
     }
 
