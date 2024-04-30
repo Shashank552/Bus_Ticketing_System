@@ -42,7 +42,7 @@ void processUserCommands(TripManager& tripManager, BookingManager& bookingManage
             std::cout << "=======================================================" << std::endl;
             std:: cout << "The Available Trips are: " << std::endl;
             for (const auto& trip : trips) {
-                std::cout << " Trip from " << trip.getSource() << " to " << trip.getDestination() << " (" << trip.getDistance() << " miles)" << std::endl;
+                std::cout << " Trip "<< trip.getId() << " from " << trip.getSource() << " to " << trip.getDestination() << " (" << trip.getDistance() << " miles)" << std::endl;
             }
             std::cout << "========================================================" << std::endl;
         } else if (command == "BOOK_TICKET") {
