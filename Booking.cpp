@@ -1,88 +1,35 @@
-/**
- * @file booking.cpp
- * @brief Implementation of the Booking class methods.
- */
+#include "Booking.h"
 
-#include "booking.h"
+int Booking::nextId = 1;
 
-/**
- * @brief Constructor for the Booking class.
- * @param name The name of the booking.
- * @param id The ID of the booking.
- * @param trip The trip associated with the booking.
- */
-Booking::Booking(const std::string& name, const std::string& id, const Trip& trip)
-        : name_(name), id_(id), trip_(trip), price_(trip.calculatePrice()) {}
+Booking::Booking(const Trip& trip, std::string name, bool online, bool student, bool military, bool member)
+        : trip(trip), passengerName(name), isOnline(online), isStudent(student), isMilitary(military), isMember(member), bookingId(nextId++) {}
 
-/**
- * @brief Getter for the name of the booking.
- * @return The name of the booking.
- */
+double Booking::calculatePrice() const {
+    double basePrice = trip.getDistance() * 0.5; // Assume 0.5 cents per mile
+    double discount = 0;
+    if (isOnline || isStudent) discount += 15;
+    else if (isMilitary) discount += 10;
+    else if (isMember) discount += 20;
 
-/**
- * @brief Getter for the ID of the booking.
- * @return The ID of the booking.
- */
-std::string Booking::getID() const {
-    return id_;
+    return basePrice * (1 - discount / 100);
 }
 
-/**
- * @brief Getter for the trip associated with the booking.
- * @return A reference to the trip associated with the booking.
- */
+std::string Booking::getReceipt() const {
+    std::ostringstream receipt;
+    receipt << "Booking ID: " << bookingId << "\n"
+            << "Name: " << passengerName << "\n"
+            << "Trip from " << trip.getSource() << " to " << trip.getDestination() << "\n"
+            << "Distance: " << std::fixed << std::setprecision(2) << trip.getDistance() << " miles\n"
+            << "\nBase Price: $" << std::fixed << std::setprecision(2) << trip.getDistance() * 0.5
+            << "Final Price: $" << calculatePrice() << std::endl;
+    return receipt.str();
+}
+
+const std::string& Booking::getName() const {
+    return passengerName;
+}
+
 const Trip& Booking::getTrip() const {
-    return trip_;
-}
-
-/**
- * @brief Getter for the price of the booking.
- * @return The price of the booking.
- */
-double Booking::getPrice() const {
-    return price_;
-}
-
-std::string Booking::getName() const {
-    return name_;
-}
-
-/**
- * @brief Setter for the name of the booking.
- * @param name The name of the booking.
- */
-/*void Booking::setName(const std::string& name) {
-    name_ = name;
-}*/
-
-/**
- * @brief Setter for the ID of the booking.
- * @param id The ID of the booking.
- */
-/*void Booking::setID(const std::string& id) {
-    id_ = id;
-}*/
-
-/**
- * @brief Setter for the trip associated with the booking.
- * @param trip The trip associated with the booking.
- */
-/*void Booking::setTrip(const Trip& trip) {
-    trip_ = trip;
-}*/
-
-/**
- * @brief Setter for the price of the booking.
- * @param price The price of the booking.
- */
-void Booking::setPrice(double price) {
-    price_ = price;
-}
-
-/**
- * @brief Applies a discount to the price of the booking.
- * @param discount The discount to be applied (in percentage).
- */
-void Booking::applyDiscount(double discount) {
-    price_ -= price_ * (discount / 100);
+    return trip;
 }

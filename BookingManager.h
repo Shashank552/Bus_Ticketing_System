@@ -1,28 +1,23 @@
-//
-// Created by mulam on 4/29/2024.
-//
+#ifndef BOOKING_MANAGER_H
+#define BOOKING_MANAGER_H
 
-#ifndef BUSTICKETINGSYSTEM_BOOKINGMANAGER_H
-#define BUSTICKETINGSYSTEM_BOOKINGMANAGER_H
 #include "Booking.h"
+#include "Company.h"
 #include <vector>
-#include <fstream>
-#include "TripManager.h"
+#include <string>
+#include <map>
+
 class BookingManager {
 public:
-    std::vector<Booking>& getBookings();
-    BookingManager(TripManager& tripManager, std::ofstream& outFile);
-    void bookTicket(const std::string& id, const std::string& name, const std::string& idType);
-    void cancelTicket(const std::string& name);
-    void applyDiscount(const std::string& id, double discount);
+    BookingManager(Company& company);
+    bool bookTicket(const Trip& trip, std::string name, bool isOnline, bool isStudent, bool isMilitary, bool isMember);
+    void cancelBooking(std::string name);
+    void writeLogs(const std::string& outputFile);
 
 private:
-
-    std::vector<Booking> bookings_;
-    TripManager& tripManager;
-
-    std::ofstream &outFile_;
+    Company& company;
+    std::vector<Booking> bookings;
+    std::vector<std::string> logs;
+    std::map<int, int> tripBookings;  // Trip ID to current bookings count
 };
-
-
-#endif //BUSTICKETINGSYSTEM_BOOKINGMANAGER_H
+#endif
