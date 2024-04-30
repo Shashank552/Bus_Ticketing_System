@@ -1,18 +1,4 @@
-Booking successful.
-NAME: VinayMulamatam
-ID: student
-TRIP_ID: 89651
-PRICE: $1062.5
--------------------------
-Booking successful.
-NAME: AshwiniKalyani
-ID: BUS_TRIPS
-TRIP_ID: 89651
-PRICE: $1000
--------------------------
-Booking successful.
-NAME: kumar
-ID: military
-TRIP_ID: 89652
-PRICE: $1125
--------------------------
+1
+PRINT_TRIPS
+2
+BOOK_TICKET 89651 vinay student
