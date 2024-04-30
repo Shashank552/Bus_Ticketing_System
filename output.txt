@@ -10,4 +10,15 @@ ID: BUS_TRIPS
 TRIP_ID: 89651
 PRICE: $1000
 -------------------------
-Trip_ID 89651 is full. Please choose another trip.
+Trip is full. Please choose another trip or enter 'q' to quit.
+-------------------------
+NAME: VinayMulamatam
+ID: student
+TRIP_ID: 89651
+PRICE: $1062.5
+-------------------------
+NAME: AshwiniKalyani
+ID: BUS_TRIPS
+TRIP_ID: 89651
+PRICE: $1000
+-------------------------
