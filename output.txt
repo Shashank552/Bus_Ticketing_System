@@ -10,4 +10,4 @@ ID: BUS_TRIPS
 TRIP_ID: 89651
 PRICE: $1000
 -------------------------
-Trip_ID 89651 is full. Please choose another trip.
+Trip_id  89651 is full. Please choose another trip.
