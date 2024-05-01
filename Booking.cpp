@@ -49,6 +49,7 @@ std::string Booking::getReceipt() const {
             << "Distance: " << trip.getDistance() << " miles\n"
             << "Bus Model:  " << trip.getBusModel() << "\n"
             << "Driver Name: " << trip.getDriver() << "\n"
+            << "Maximum Travelers: " << trip.getMaxTravelers() << "\n"
             << "Base Price: $" << trip.getDistance() * 0.5 << std::endl
             << "Final Price: $" << calculatePrice() <<std::endl
             << "-----------------------" << std::endl;
