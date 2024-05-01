@@ -18,8 +18,10 @@ BookingManager::BookingManager(Company& comp) : company(comp) {}
  * @return True if the ticket is successfully booked, false otherwise.
  */
 bool BookingManager::bookTicket(const Trip& trip, std::string name, bool isStudent, bool isMilitaryMember, bool isClubMember) {
+
     // Check if trip has reached its maximum travelers limit
     if (tripBookings[trip.getId()] >= trip.getMaxTravelers()) {
+        logs.push_back("\n!!!Booking failed for: " + name  +", as Trip is fully booked!!!");
         std::cout << "\n!!!Booking failed. TRIP_ID " << trip.getId() << " is fully booked!!!" << std::endl;
         std::cout << "Please enter command VIEW_TRIPS to choose another trip." << std::endl;
         return false;

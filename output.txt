@@ -1,1 +1,10 @@
-Booked: VinayKumar - Atlanta to Orlando | Base Price: $219.5 | Final Price: $186.575
+Booked: VinayKumar - Denver to LasVegas | Base Price: $374 | Final Price: $317.9
+
+!!!Booking failed for: Shashank, as Trip is fully booked!!!
+
+Booked: Sana - Denver to LasVegas | Base Price: $374 | Final Price: $317.9
+!!!Cancelled booking for Sana!!!
+Booked: Zoya - Denver to LasVegas | Base Price: $374 | Final Price: $299.2
+
+!!!Booking failed for: Siri, as Trip is fully booked!!!
+
