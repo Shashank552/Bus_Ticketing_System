@@ -1,2 +1,1 @@
-Booked: Ash - Atlanta to Orlando | Base Price: $225 | Final Price: $191.25
-Booked: Ash - NewYork to Boston | Base Price: $100 | Final Price: $90
+Booked: VinayKumar - Atlanta to Orlando | Base Price: $219.5 | Final Price: $186.575
