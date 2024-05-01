@@ -1,5 +1,5 @@
-ADD_TRIP 1 NewYork Boston 200 JohnDoe Volvo9700 1
-ADD_TRIP 2 LosAngeles SanFrancisco 383 JaneDoe MercedesBenz 1
-ADD_TRIP 3 Atlanta Orlando 450 SarahMiller Greyhound 2
-ADD_TRIP 4 Denver LasVegas 600 RobertTaylor Megabus 1
-ADD_TRIP 5 Phoenix Tucson 120 SamanthaClark BoltBus 3
+ADD_TRIP 1 NewYork Boston 200 JohnDoe Volvo9700 5
+ADD_TRIP 2 LosAngeles SanFrancisco 383 JaneDoe MercedesBenz 5
+ADD_TRIP 3 Atlanta Orlando 450 SarahMiller Greyhound 8
+ADD_TRIP 4 Denver LasVegas 600 RobertTaylor Megabus 10
+ADD_TRIP 5 Phoenix Tucson 120 SamanthaClark BoltBus 32
